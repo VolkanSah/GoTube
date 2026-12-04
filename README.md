@@ -5,3 +5,5 @@ Install the app via ADB (ensure that installation from unknown sources is enable
 
 Access `127.0.0.1:8080/tube` in your oculus browser to test the app 😃
 > You can terminate the background process via the GoTube user interface.
+>
+> First tests ,will fixsome stuff later
