@@ -1,2 +1,7 @@
-# Just for a Oculus go
-this is not a Porn:proxy hostet local on an Oculus Go! 
+# For Oculus Go and Quest
+This is not a pornapp – it is a proxy that runs locally on an Oculus Go! For Pornsites :
+
+Install the app via ADB (ensure that installation from unknown sources is enabled) and launch it. The app runs in the background; it is best used in combination with the Oculus Browser while the app remains active in the background.
+
+Access `127.0.0.1:8080/tube` in your browser to test the app 😃
+> You can terminate the background process via the GoTube user interface.
