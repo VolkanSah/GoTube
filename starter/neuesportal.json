@@ -1,0 +1,57 @@
+{
+  "_hilfe": "STARTER-VORLAGE. Kopieren, umbenennen (z.B. 09_meinportal.json), alle MEINPORTAL-Stellen ersetzen. Felder mit _ am Anfang sind Kommentare und werden ignoriert. Werte findest du mit: python3 starter/analyse.py <Listen-URL> <Video-URL>",
+
+  "id": "meinportal",
+  "_id": "Kurzname, nur a-z 0-9. Gleiche id auf der Brille ueberschreibt eine eingebaute Vorlage.",
+  "name": "MeinPortal",
+  "color": "#8a2be2",
+  "note": "kurzer Untertitel auf der Kachel",
+
+  "home": "https://www.MEINPORTAL.com/newest/{page}/",
+  "homeFirst": "https://www.MEINPORTAL.com/newest/",
+  "_home": "Liste 'Neueste'. {page} = Seitenzahl. homeFirst nur noetig, wenn Seite 1 eine andere URL hat (optional).",
+  "pageStart": 1,
+  "_pageStart": "Nummer der ersten Seite: 1 (meistens) oder 0 (z.B. xvideos).",
+
+  "search": "https://www.MEINPORTAL.com/search/{q}/{page}/",
+  "_search": "{q} = Suchwort URL-kodiert (big%20tits), {q-} = mit Bindestrichen (big-tits). Ohne Suche: Feld weglassen.",
+
+  "_vr_und_tags": "Optional: eigene VR-Startseite, VR-Suche, VR+Kategorie und Tag-Seiten fuer den 'Nur VR'-Schalter:",
+  "_vrHome": "https://www.MEINPORTAL.com/vr/{page}/",
+  "_vrHomeFirst": "https://www.MEINPORTAL.com/vr/",
+  "_vrSearch": "https://www.MEINPORTAL.com/search/vr-{q-}/{page}/",
+  "_vrCatUrl": "https://www.MEINPORTAL.com/vr/{cat}/{page}/",
+  "_tagUrl": "https://www.MEINPORTAL.com/tags/{tag}/{page}/",
+  "_tagFirst": "https://www.MEINPORTAL.com/tags/{tag}/",
+
+  "videoUrl": "MEINPORTAL\\.com/videos?/[A-Za-z0-9_-]+",
+  "_videoUrl": "PFLICHT. Regex, woran Links zu Videoseiten erkannt werden. Nicht zu breit (sonst landen Kategorien in der Liste), nicht zu eng. analyse.py schlaegt eine vor.",
+
+  "title": ["meta[property=og:title]@content", "h1"],
+  "_title": "Optional. CSS-Selektoren fuer den Titel auf der Videoseite, erster Treffer gewinnt. @attr liest ein Attribut.",
+
+  "thumbReplace": [[".avif", ".jpg"]],
+  "_thumbReplace": "Optional. Ersetzungen in Vorschaubild-URLs (Chromium 61 auf der Go kann kein AVIF).",
+
+  "sources": [
+    {"type": "regex", "pattern": "\"(https?:[^\"]+?\\.mp4[^\"]*)\"", "label": "MP4"},
+    {"type": "regex", "pattern": "\"(https?:[^\"]+?\\.m3u8[^\"]*)\"", "label": "HLS", "hls": true}
+  ],
+  "_sources": "Wo stehen die Videodateien? regex = Gruppe 1 ist die URL (\\/ wird automatisch zu /). hls=true -> Engine zerlegt den Stream in 2160p/1080p/720p/... Alternativ type=json (siehe VORLAGEN.md). Findet nichts davon etwas, greift ein generischer Extraktor (og:video, <video>, <source>).",
+
+  "_optional_jsonLists": "Wenn die Liste erst per JavaScript entsteht (HTML enthaelt kaum Links): JSON-Block suchen und so eintragen:",
+  "_beispiel_jsonLists": [{"marker": "window.initials=", "url": "pageURL", "title": "title", "thumb": "thumbURL", "duration": "duration"}],
+
+  "_optional_sections": "Rubriken-Knoepfe ueber der Liste. Zum Aktivieren den Unterstrich vor dem Feldnamen entfernen:",
+  "_sections": [
+    {"name": "VR", "url": "https://www.MEINPORTAL.com/vr/{page}/", "first": "https://www.MEINPORTAL.com/vr/"},
+    {"name": "Top bewertet", "url": "https://www.MEINPORTAL.com/top-rated/{page}/", "first": "https://www.MEINPORTAL.com/top-rated/"}
+  ],
+
+  "_optional_categories": "Kategorien-Seite. {cat} = Kuerzel aus list. Eintrag als \"slug\" oder [\"slug\", \"Anzeigename\"]:",
+  "_categories": {
+    "url": "https://www.MEINPORTAL.com/category/{cat}/{page}/",
+    "first": "https://www.MEINPORTAL.com/category/{cat}/",
+    "list": ["amateur", "big-tits", ["milf", "MILF"]]
+  }
+}

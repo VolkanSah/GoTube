@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Eigenstaendige App: KEIN Autostart (kein BOOT_COMPLETED), KEINE Wakelocks, KEIN Systemproxy. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="Go Tube"
+        android:resizeableActivity="true"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+
+        <activity
+            android:name=".TubeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <layout
+                android:defaultWidth="1280dp"
+                android:defaultHeight="720dp"
+                android:minWidth="960dp"
+                android:minHeight="540dp"
+                android:gravity="center" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- alter Name, damit bestehende Start-Befehle (am start -n de.gobrowser.lite/.LauncherActivity) weiter gehen -->
+        <activity-alias
+            android:name=".LauncherActivity"
+            android:targetActivity=".TubeActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".PlayerActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode">
+            <layout
+                android:defaultWidth="1280dp"
+                android:defaultHeight="720dp"
+                android:minWidth="960dp"
+                android:minHeight="540dp"
+                android:gravity="center" />
+        </activity>
+
+        <!-- Haelt 127.0.0.1:8080 nur waehrend der VR-Browser-Wiedergabe aktiv (START_NOT_STICKY, kein Autostart) -->
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false" />
+
+    </application>
+</manifest>

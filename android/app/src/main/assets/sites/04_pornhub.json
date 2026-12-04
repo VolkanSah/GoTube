@@ -1,0 +1,16 @@
+{
+  "id": "pornhub", "name": "Pornhub", "color": "#ff9000", "note": "MP4 bis 4K · VR",
+  "home": "https://www.pornhub.com/video?o=cm&page={page}", "pageStart": 1,
+  "search": "https://www.pornhub.com/video/search?search={q}&page={page}",
+  "vrHome": "https://www.pornhub.com/vr?o=cm&page={page}", "vrHomeFirst": "https://www.pornhub.com/vr?o=cm",
+  "vrSearch": "https://www.pornhub.com/video/search?search=vr+{q}&page={page}",
+  "sorts": [ {"key":"new","search":"https://www.pornhub.com/video/search?search={q}&o=mr&page={page}","vrSearch":"https://www.pornhub.com/video/search?search=vr+{q}&o=mr&page={page}"}, {"key":"top","search":"https://www.pornhub.com/video/search?search={q}&o=tr&page={page}","vrSearch":"https://www.pornhub.com/video/search?search=vr+{q}&o=tr&page={page}"}, {"key":"views","search":"https://www.pornhub.com/video/search?search={q}&o=mv&page={page}","vrSearch":"https://www.pornhub.com/video/search?search=vr+{q}&o=mv&page={page}"} ],
+  "videoUrl": "pornhub\\.com/view_video\\.php\\?viewkey=[a-z0-9]+",
+  "sections": [
+    {"name": "VR", "url": "https://www.pornhub.com/vr?o=cm&page={page}", "first": "https://www.pornhub.com/vr?o=cm"}
+  ],
+  "sources": [
+    {"type": "json", "marker": "\"mediaDefinitions\":", "url": "videoUrl", "quality": "quality",
+     "format": "format", "remoteFormats": ["mp4"]}
+  ]
+}

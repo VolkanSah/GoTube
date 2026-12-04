@@ -1,0 +1,32 @@
+{
+  "id": "eporner", "name": "EPORNER", "color": "#2b6cb0", "note": "bis 4K · VR · Tags · 82 Kategorien",
+  "home": "https://www.eporner.com/{page}/", "homeFirst": "https://www.eporner.com/", "pageStart": 1,
+  "search": "https://www.eporner.com/search/{q-}/{page}/", "searchFirst": "https://www.eporner.com/search/{q-}/",
+  "vrHome": "https://www.eporner.com/cat/vr-porn/{page}/", "vrHomeFirst": "https://www.eporner.com/cat/vr-porn/",
+  "vrSearch": "https://www.eporner.com/search/vr-{q-}/{page}/", "vrSearchFirst": "https://www.eporner.com/search/vr-{q-}/",
+  "vrCatUrl": "https://www.eporner.com/cat/vr-porn/{cat}/{page}/", "vrCatFirst": "https://www.eporner.com/cat/vr-porn/{cat}/",
+  "tagUrl": "https://www.eporner.com/tag/{tag}/{page}/", "tagFirst": "https://www.eporner.com/tag/{tag}/",
+  "videoUrl": "eporner\\.com/(video-|hd-porn/)[A-Za-z0-9]+/",
+  "sections": [
+    {"name": "VR",           "url": "https://www.eporner.com/cat/vr-porn/{page}/", "first": "https://www.eporner.com/cat/vr-porn/"},
+    {"name": "VR 4K",        "url": "https://www.eporner.com/cat/vr-porn/4k-porn/{page}/", "first": "https://www.eporner.com/cat/vr-porn/4k-porn/"},
+    {"name": "Top bewertet", "url": "https://www.eporner.com/top-rated/{page}/", "first": "https://www.eporner.com/top-rated/"},
+    {"name": "4K",           "url": "https://www.eporner.com/cat/4k-porn/{page}/", "first": "https://www.eporner.com/cat/4k-porn/"},
+    {"name": "1080p",        "url": "https://www.eporner.com/cat/hd-1080p/{page}/", "first": "https://www.eporner.com/cat/hd-1080p/"},
+    {"name": "60 fps",       "url": "https://www.eporner.com/cat/60fps/{page}/", "first": "https://www.eporner.com/cat/60fps/"}
+  ],
+  "categories": {
+    "url": "https://www.eporner.com/cat/{cat}/{page}/", "first": "https://www.eporner.com/cat/{cat}/",
+    "list": ["amateur", "anal", "asian", "asmr", "bbw", "bdsm", "big-ass", "big-dick", "big-tits", "bisexual",
+             "blonde", "blowjob", "bondage", "brunette", "bukkake", "casting", "compilation", "cosplay", "creampie",
+             "cuckold", "cumshot", "doctor", ["double-penetration", "Double Penetration"], "ebony", "fat", "fetish",
+             "fisting", "footjob", ["for-women", "For Women"], "gay", "gloryhole", ["group-sex", "Group Sex"], "handjob",
+             "hardcore", ["hd-sex", "HD"], "hentai", "homemade", "hotel", "hotwife", "housewives", ["hq-porn", "HQ"],
+             "indian", "indonesia", "interracial", "japanese", "latina", "lesbians", "lingerie", "massage", "masturbation",
+             "mature", ["milf", "MILF"], "nurse", "office", ["old-man", "Old Man"], "orgy", "outdoor", ["pawg", "PAWG"],
+             "petite", "pinay", "pornstar", ["pov-porn", "POV"], "pregnant", "public", "redhead", "shemale", "sleep",
+             "small-tits", "squirt", "stepmom", "stepsister", "striptease", "students", "swingers", "teens", "threesome",
+             "toys", "uniform", "vintage", "webcam", ["ai", "AI"], ["all", "Alle"]]
+  },
+  "sources": [ {"type": "custom", "name": "eporner"} ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "xhamster",
+  "name": "xHamster",
+  "color": "#f57c00",
+  "note": "HLS bis 4K · eigene VR-Suche",
+  "home": "https://xhamster.com/newest/{page}",
+  "homeFirst": "https://xhamster.com/newest",
+  "pageStart": 1,
+  "search": "https://xhamster.com/search/{q}?page={page}",
+  "vrHome": "https://xhamster.com/vr/newest/{page}",
+  "vrHomeFirst": "https://xhamster.com/vr/newest",
+  "vrSearch": "https://xhamster.com/search/{q}?format=vr&page={page}",
+  "videoUrl": "xhamster\\.com/videos/[^/?#]+-(xh[A-Za-z0-9]+|\\d+)(?:[?#]|$)",
+  "sections": [
+    {"name": "VR Neueste", "url": "https://xhamster.com/vr/newest/{page}", "first": "https://xhamster.com/vr/newest"},
+    {"name": "VR Top",     "url": "https://xhamster.com/vr/best/weekly/{page}", "first": "https://xhamster.com/vr/best/weekly"}
+  ],
+  "sources": [
+    {
+      "type": "regex",
+      "pattern": "(https://video[^\"'\\s<>]+?\\.m3u8[^\"'\\s<>]*)",
+      "label": "HLS",
+      "hls": true
+    }
+  ],
+  "jsonLists": [
+    {
+      "marker": "window.initials=",
+      "url": "pageURL",
+      "title": "title",
+      "thumb": "thumbURL",
+      "duration": "duration"
+    }
+  ]
+}

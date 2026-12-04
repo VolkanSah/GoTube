@@ -1,0 +1,17 @@
+{
+  "id": "youporn", "name": "YouPorn", "color": "#e91e63", "note": "MP4 · VR 180°/360° · Tags",
+  "home": "https://www.youporn.com/?page={page}", "pageStart": 1,
+  "search": "https://www.youporn.com/search/?query={q}&page={page}",
+  "vrHome": "https://www.youporn.com/porntags/vr-180/?page={page}", "vrHomeFirst": "https://www.youporn.com/porntags/vr-180/",
+  "vrSearch": "https://www.youporn.com/search/?query=vr+{q}&page={page}",
+  "tagUrl": "https://www.youporn.com/porntags/{tag}/?page={page}", "tagFirst": "https://www.youporn.com/porntags/{tag}/",
+  "videoUrl": "youporn\\.com/watch/\\d+",
+  "sections": [
+    {"name": "VR 180°", "url": "https://www.youporn.com/porntags/vr-180/?page={page}", "first": "https://www.youporn.com/porntags/vr-180/"},
+    {"name": "VR 360°", "url": "https://www.youporn.com/porntags/vr-360/?page={page}", "first": "https://www.youporn.com/porntags/vr-360/"}
+  ],
+  "sources": [
+    {"type": "json", "marker": "mediaDefinition:", "url": "videoUrl", "quality": "quality",
+     "format": "format", "remoteFormats": ["mp4"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "redtube", "name": "RedTube", "color": "#b71c1c", "note": "MP4 · VR",
+  "home": "https://www.redtube.com/?page={page}", "pageStart": 1,
+  "search": "https://www.redtube.com/?search={q}&page={page}",
+  "vrHome": "https://www.redtube.com/?search=vr&page={page}", "vrHomeFirst": "https://www.redtube.com/?search=vr",
+  "vrSearch": "https://www.redtube.com/?search=vr+{q}&page={page}",
+  "videoUrl": "redtube\\.com/\\d{5,}(?:$|[/?#])",
+  "sections": [
+    {"name": "VR", "url": "https://www.redtube.com/?search=vr&page={page}", "first": "https://www.redtube.com/?search=vr"}
+  ],
+  "sources": [
+    {"type": "json", "marker": "mediaDefinition:", "url": "videoUrl", "quality": "quality",
+     "format": "format", "remoteFormats": ["mp4"]}
+  ]
+}

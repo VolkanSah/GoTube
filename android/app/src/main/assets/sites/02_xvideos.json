@@ -1,0 +1,30 @@
+{
+  "id": "xvideos",
+  "name": "XVIDEOS",
+  "color": "#c62828",
+  "note": "MP4 & HLS · VR · Tags",
+  "home": "https://www.xvideos.com/new/{page}",
+  "homeFirst": "https://www.xvideos.com/",
+  "pageStart": 0,
+  "search": "https://www.xvideos.com/?k={q}&p={page}",
+  "vrHome": "https://www.xvideos.com/tags/vr/{page}",
+  "vrHomeFirst": "https://www.xvideos.com/tags/vr",
+  "vrSearch": "https://www.xvideos.com/?k=vr+{q}&p={page}",
+  "sorts": [ {"key":"new","search":"https://www.xvideos.com/?k={q}&sort=uploaddate&p={page}","vrSearch":"https://www.xvideos.com/?k=vr+{q}&sort=uploaddate&p={page}"}, {"key":"top","search":"https://www.xvideos.com/?k={q}&sort=rating&p={page}","vrSearch":"https://www.xvideos.com/?k=vr+{q}&sort=rating&p={page}"}, {"key":"long","search":"https://www.xvideos.com/?k={q}&sort=length&p={page}","vrSearch":"https://www.xvideos.com/?k=vr+{q}&sort=length&p={page}"} ],
+  "tagUrl": "https://www.xvideos.com/tags/{tag}/{page}",
+  "tagFirst": "https://www.xvideos.com/tags/{tag}",
+  "videoUrl": "xvideos\\.com/video(\\.[a-z0-9]+|\\d+)/",
+  "sections": [
+    {"name": "VR", "url": "https://www.xvideos.com/tags/vr/{page}", "first": "https://www.xvideos.com/tags/vr"}
+  ],
+  "thumbReplace": [[".avif", ".jpg"]],
+  "title": ["meta[property=og:title]@content"],
+  "sources": [
+    {"type": "regex", "pattern": "setVideoUrlHigh\\('([^']+)'", "label": "MP4 hoch"},
+    {"type": "regex", "pattern": "setVideoUrlLow\\('([^']+)'", "label": "MP4 niedrig"},
+    {"type": "regex", "pattern": "setVideoHLS\\('([^']+)'", "label": "HLS", "hls": true}
+  ],
+  "jsonLists": [
+    {"marker": "video_related=", "url": "u", "title": "tf", "thumb": "i", "duration": "d"}
+  ]
+}

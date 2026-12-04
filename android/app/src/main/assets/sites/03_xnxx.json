@@ -1,0 +1,28 @@
+{
+  "id": "xnxx",
+  "name": "XNXX",
+  "color": "#1565c0",
+  "note": "MP4 & HLS · VR",
+  "home": "https://www.xnxx.com/todays-selection/{page}",
+  "homeFirst": "https://www.xnxx.com/todays-selection",
+  "pageStart": 0,
+  "search": "https://www.xnxx.com/search/{q}/{page}",
+  "searchFirst": "https://www.xnxx.com/search/{q}",
+  "vrHome": "https://www.xnxx.com/search/vr/{page}",
+  "vrHomeFirst": "https://www.xnxx.com/search/vr",
+  "vrSearch": "https://www.xnxx.com/search/vr+{q}/{page}",
+  "vrSearchFirst": "https://www.xnxx.com/search/vr+{q}",
+  "videoUrl": "xnxx\\.com/video-[a-z0-9]+/",
+  "sections": [
+    {"name": "VR", "url": "https://www.xnxx.com/search/vr/{page}", "first": "https://www.xnxx.com/search/vr"}
+  ],
+  "thumbReplace": [[".avif", ".jpg"]],
+  "sources": [
+    {"type": "regex", "pattern": "setVideoUrlHigh\\('([^']+)'", "label": "MP4 hoch"},
+    {"type": "regex", "pattern": "setVideoUrlLow\\('([^']+)'", "label": "MP4 niedrig"},
+    {"type": "regex", "pattern": "setVideoHLS\\('([^']+)'", "label": "HLS", "hls": true}
+  ],
+  "jsonLists": [
+    {"marker": "video_related=", "url": "u", "title": "tf", "thumb": "i", "duration": "d"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pornhat", "name": "PornHat", "color": "#c05621", "note": "KVS-Engine · HLS · VR & Tags",
+  "home": "https://www.pornhat.com/{page}/", "homeFirst": "https://www.pornhat.com/", "pageStart": 1,
+  "search": "https://www.pornhat.com/search/{q-}/{page}/", "searchFirst": "https://www.pornhat.com/search/{q-}/",
+  "vrHome": "https://www.pornhat.com/tags/vr/{page}/", "vrHomeFirst": "https://www.pornhat.com/tags/vr/",
+  "vrSearch": "https://www.pornhat.com/search/vr-{q-}/{page}/", "vrSearchFirst": "https://www.pornhat.com/search/vr-{q-}/",
+  "tagUrl": "https://www.pornhat.com/tags/{tag}/{page}/", "tagFirst": "https://www.pornhat.com/tags/{tag}/",
+  "videoUrl": "pornhat\\.com/video/[^/]+",
+  "sections": [
+    {"name": "VR",           "url": "https://www.pornhat.com/tags/vr/{page}/", "first": "https://www.pornhat.com/tags/vr/"},
+    {"name": "Top bewertet", "url": "https://www.pornhat.com/top-rated/{page}/", "first": "https://www.pornhat.com/top-rated/"},
+    {"name": "Beliebt",      "url": "https://www.pornhat.com/popular/{page}/",   "first": "https://www.pornhat.com/popular/"}
+  ],
+  "categories": {
+    "url": "https://www.pornhat.com/tags/{cat}/{page}/", "first": "https://www.pornhat.com/tags/{cat}/",
+    "list": ["amateur", "anal", "asian", "big-ass", "big-tits", "blonde", "blowjob", "brunette", "creampie", "ebony",
+             "hardcore", "interracial", "lesbian", "massage", ["milf", "MILF"], ["pov", "POV"], "redhead", "threesome", ["vr", "VR"]]
+  },
+  "sources": [
+    {"type": "regex", "pattern": "<source src=\"([^\"]+)\"", "hls": true, "max": 1}
+  ]
+}
