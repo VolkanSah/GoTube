@@ -1,0 +1,107 @@
+# ==============================================================================
+# GoTube - APK bauen auf GitHub (kostenlos, ohne Agent)
+# Start: GitHub -> Actions -> "GoTube Build" -> Run workflow
+#
+#  build-apk      : baut die Debug-APK (mit der mitgelieferten debug.keystore signiert,
+#                   reicht zum Sideloaden auf die Go) + build.log als Download
+#  github-release : wie build-apk, legt zusaetzlich einen GitHub-Release mit der APK an
+#
+# Keine Secrets noetig. Das build.log wird IMMER hochgeladen, auch bei Fehlern:
+# bei einem Fehler einfach das Log aus "Artifacts" laden und an Claude schicken.
+#
+# Repo-Aufbau: Repo-Wurzel = Ordner "go-tube" (darin "android/", "starter/", ...)
+# ==============================================================================
+name: GoTube Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Was soll ausgefuehrt werden?"
+        required: true
+        type: choice
+        default: build-apk
+        options:
+          - build-apk
+          - github-release
+      prerelease:
+        description: "Release als Pre-Release markieren?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Android SDK (compileSdk 33, build-tools 33.0.2)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-33 build-tools;33.0.2"
+
+      # Das Projekt hat keinen Gradle-Wrapper -> feste Gradle-Version 7.5.1 (passt zu AGP 7.4.2)
+      - name: Gradle 7.5.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "7.5.1"
+
+      # Android-Falle, die der PC-Test nicht sieht: Color.parseColor kennt nur #RRGGBB / #AARRGGBB
+      - name: Farb-Check
+        run: |
+          BAD=$(grep -rnE 'parseColor\("#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{5}|[0-9a-fA-F]{7})"\)' app/src/main/java || true)
+          if [ -n "$BAD" ]; then echo "Ungueltige Farbe (nur #RRGGBB):"; echo "$BAD"; exit 1; fi
+
+      - name: APK bauen
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee ../build.log
+
+      - name: Version auslesen
+        id: ver
+        run: |
+          VN=$(grep -oE 'versionName "[^"]+"' app/build.gradle | head -1 | sed -E 's/versionName "(.*)"/\1/')
+          echo "name=${VN}" >> "$GITHUB_OUTPUT"
+          cp app/build/outputs/apk/debug/app-debug.apk "../GoTube-${VN}.apk"
+          echo "APK: GoTube-${VN}.apk ($(du -h ../GoTube-${VN}.apk | cut -f1))"
+
+      - name: Build-Log hochladen (immer)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_number }}
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: APK hochladen
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoTube-apk-${{ steps.ver.outputs.name }}
+          path: GoTube-${{ steps.ver.outputs.name }}.apk
+
+      - name: GitHub-Release
+        if: ${{ success() && inputs.action == 'github-release' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.name }}-${{ github.run_number }}
+          name: GoTube ${{ steps.ver.outputs.name }}
+          prerelease: ${{ inputs.prerelease }}
+          files: |
+            GoTube-${{ steps.ver.outputs.name }}.apk
+            build.log
