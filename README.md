@@ -45,4 +45,4 @@ AGPLv3. See the `LICENSE` file.
 
 
 New fresh cool adb tool and idle helpers -  Works well :D Sorry still yet in german
-> https://github.com/VolkanSah/OculusGo/
+> https://github.com/VolkanSah/GoTool/
