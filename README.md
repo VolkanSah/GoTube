@@ -37,6 +37,7 @@ The proxy only listens on `127.0.0.1`. It is not reachable from your network.
 - redtube
 - xhamster
 - pornhat
+- add your own sites
 
 ## License
 
