@@ -11,3 +11,7 @@ Access `127.0.0.1:8080/tube` in your oculus browser to test the app 😃
 plus  Workflow- apk builder 
 
 Law: Germany
+
+
+New fresh cool adb tool and idle helpers -  Works well :D Sorry still yet in german
+> https://github.com/VolkanSah/OculusGo/
