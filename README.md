@@ -42,7 +42,7 @@ The proxy only listens on `127.0.0.1`. It is not reachable from your network.
 
 ## License
 
-AGPLv3. See the `LICENSE` file.
+GPLv3. See the `LICENSE` file.
 
 
 New fresh cool adb tool and idle helpers -  Works well :D Sorry still yet in german
