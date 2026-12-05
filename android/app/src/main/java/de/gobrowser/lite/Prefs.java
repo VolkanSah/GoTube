@@ -45,4 +45,24 @@ final class Prefs {
     static boolean autoVr() { return "1".equals(get("autovr", "0")); }
 
     static void setAutoVr(boolean on) { put("autovr", on ? "1" : "0"); }
+
+    /** Videoformate: "mp4" = nur MP4 zeigen (HLS nur wenn es keine MP4 gibt), "both" = beide zeigen, MP4 zuerst (Standard), "hls" = beide, HLS bevorzugt. */
+    static String fmt() {
+        String v = get("fmt", "both");
+        return "mp4".equals(v) || "hls".equals(v) ? v : "both";
+    }
+    static void setFmt(String v) { put("fmt", "mp4".equals(v) || "hls".equals(v) ? v : "both"); }
+
+    /** Kleinste angezeigte Aufloesung in Pixeln (0 = alles zeigen). Standard 480. */
+    static int minQ() {
+        try { return Math.max(0, Integer.parseInt(get("minq", "480"))); } catch (NumberFormatException e) { return 480; }
+    }
+    static void setMinQ(int h) { put("minq", String.valueOf(Math.max(0, h))); }
+
+    /** "straight" (Standard), "gay" oder "trans". */
+    static String orient() {
+        String v = get("orient", "straight");
+        return "gay".equals(v) || "trans".equals(v) ? v : "straight";
+    }
+    static void setOrient(String v) { put("orient", "gay".equals(v) || "trans".equals(v) ? v : "straight"); }
 }

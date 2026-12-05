@@ -788,6 +788,27 @@ public final class TubeEngine {
      * Beste Quelle fuer die Go: MP4 bevorzugt (spielt ueberall), max. maxHeight (1080p fuer 2D, 2160p fuer VR).
      * HLS nur, wenn es keine brauchbare MP4 gibt.
      */
+    /** Sicht nach den App-Einstellungen: Format (mp4/both/hls), Mindestaufloesung, Duplikate raus. Original bleibt unveraendert. */
+    public static VideoInfo filtered(VideoInfo v) {
+        String fmt = Prefs.fmt();
+        int minq = Prefs.minQ();
+        boolean anyMp4 = false;
+        for (Source s : v.sources) if (!s.hls) anyMp4 = true;
+        List<Source> out = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (Source s : v.sources) {
+            if (s.hls && "mp4".equals(fmt) && anyMp4) continue;
+            if (s.height > 0 && s.height < minq) continue;
+            if (!seen.add((s.hls ? "h" : "m") + s.height + "|" + s.label)) continue;
+            out.add(s);
+        }
+        if (out.isEmpty() && !v.sources.isEmpty()) out.add(v.sources.get(0));   // nie alles wegfiltern
+        VideoInfo c = new VideoInfo();
+        c.pageUrl = v.pageUrl; c.title = v.title; c.poster = v.poster; c.error = v.error; c.vr = v.vr;
+        c.sources.addAll(out); c.tags.addAll(v.tags); c.related.addAll(v.related); c.created = v.created;
+        return c;
+    }
+
     public static Source pickDefault(List<Source> list, int maxHeight) {
         // Die Go kann HLS nicht: MP4 gewinnt IMMER (beste bis maxHeight, sonst die kleinste darueber),
         // HLS nur, wenn ueberhaupt keine MP4 existiert.
@@ -798,6 +819,7 @@ public final class TubeEngine {
                 else if (mp4Over == null || s.height < mp4Over.height) mp4Over = s;
             } else if (s.height <= maxHeight && (hls == null || s.height > hls.height)) hls = s;
         }
+        if (hls != null && "hls".equals(Prefs.fmt())) return hls;
         if (mp4 != null) return mp4;
         if (mp4Over != null) return mp4Over;
         if (hls != null) return hls;

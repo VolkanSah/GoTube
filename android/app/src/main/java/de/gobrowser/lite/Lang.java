@@ -110,8 +110,8 @@ final class Lang {
         p("video.direct", "Direktlink", "Direct link");
         p("video.tip", "Tipp: Vollbild im Oculus Browser startet den Oculus-Player (2D, 3D, 180°, 360° wählbar).",
                 "Tip: fullscreen in the Oculus Browser starts the Oculus player (2D, 3D, 180°, 360° selectable).");
-        p("hls.note", "Dieses Video gibt es nur als HLS-Stream. Die Go kann HLS im Browser nicht abspielen – bitte ein anderes Video wählen oder den Direktlink in einem Player nutzen.",
-                "This video is only available as an HLS stream. The Go cannot play HLS in the browser – pick another video or use the direct link in a player.");
+        p("hls.note", "HLS-Stream: Die Go kann das im Browser nicht abspielen (nur MP4), Quest meist schon. Falls es nicht l\u00E4uft, eine MP4-Qualit\u00E4t w\u00E4hlen.",
+                "HLS stream: the Go cannot play this in the browser (MP4 only), Quest usually can. If it does not play, pick an MP4 quality.");
 
         // Kino-Seite
         p("vrw.videopage", "Videoseite", "Video page");
@@ -142,6 +142,59 @@ final class Lang {
                 "Lists are kept for up to 12 hours (%d files) so nothing is re-fetched constantly.");
         p("set.cache.clear", "Zwischenspeicher leeren", "Clear cache");
         p("set.templates", "Eigene Portal-Vorlagen (.json) kommen nach:", "Put your own site templates (.json) in:");
+
+
+        // Ausrichtung, Format, Qualitaet
+        p("lbl.orient", "Ausrichtung", "Orientation");
+        p("orient.straight", "Straight", "Straight");
+        p("orient.gay", "Gay", "Gay");
+        p("orient.trans", "Trans", "Trans");
+        p("set.orient", "Ausrichtung", "Orientation");
+        p("set.orient.text", "Filtert Startseite, Suche, Tags und Kategorien auf Gay oder Trans (das Suchwort wird allen Portalen vorangestellt). Standard: Straight.",
+                "Switches home, search, tags and categories to Gay or Trans (the keyword is prefixed on every site). Default: Straight.");
+        p("set.fmt", "Videoformat", "Video format");
+        p("set.fmt.text", "Die Go spielt nur MP4, Quest kann meist auch HLS. Standard: beide zeigen, MP4 zuerst.",
+                "The Go plays MP4 only, Quest usually handles HLS too. Default: show both, MP4 first.");
+        p("fmt.mp4", "Nur MP4 (HLS nur, wenn es keine MP4 gibt)", "MP4 only (HLS only if no MP4 exists)");
+        p("fmt.both", "MP4 und HLS (MP4 zuerst)", "MP4 and HLS (MP4 first)");
+        p("fmt.hls", "HLS bevorzugen", "Prefer HLS");
+        p("set.minq", "Kleinste Qualit\u00E4t", "Lowest quality shown");
+        p("set.minq.text", "Auf der VR-Brille bringen 240p/360p wenig. Standard: ab 480p. Gibt es nichts Besseres, bleibt die beste vorhandene Qualit\u00E4t.",
+                "240p/360p look poor in a headset. Default: 480p and up. If nothing better exists, the best available stays.");
+        p("minq.all", "Alle", "All");
+
+        // Lesezeichen
+        p("nav.fav", "Lesezeichen", "Bookmarks");
+        p("fav.save", "Merken", "Save");
+        p("fav.saved", "Gemerkt", "Saved");
+        p("fav.folders", "Ordner", "Folders");
+        p("fav.all", "Alle", "All");
+        p("fav.nofolder", "Ohne Ordner", "No folder");
+        p("fav.newfolder", "Neuer Ordner \u2026", "New folder \u2026");
+        p("fav.create", "Anlegen", "Create");
+        p("fav.rename", "Umbenennen", "Rename");
+        p("fav.delfolder", "Ordner l\u00F6schen", "Delete folder");
+        p("fav.edit", "Bearbeiten", "Edit");
+        p("fav.move", "Verschieben", "Move");
+        p("fav.delete", "L\u00F6schen", "Delete");
+        p("fav.empty", "Noch keine Lesezeichen. Auf einer Videoseite oder Liste auf \u201EMerken\u201C tippen.",
+                "No bookmarks yet. Tap \u201CSave\u201D on a video page or list.");
+        p("fav.emptyfolder", "Dieser Ordner ist leer.", "This folder is empty.");
+        p("fav.exchange", "Export & Import", "Export & import");
+        p("fav.exchange.text", "Der Export (%d Eintr\u00E4ge) enth\u00E4lt nur die Original-Adressen der Portale \u2013 keine lokalen Links \u2013 und \u00F6ffnet sich in jedem Browser.",
+                "The export (%d entries) contains only the original site addresses \u2013 no local links \u2013 and works in any browser.");
+        p("fav.export", "Als HTML exportieren", "Export as HTML");
+        p("fav.exportfile", "Datei auf der Brille schreiben", "Write file on the headset");
+        p("fav.importfile", "Datei von der Brille importieren", "Import file from the headset");
+        p("fav.importfile.text", "Zum Import eine Firefox-/Chrome-Exportdatei (.html) dorthin kopieren:", "To import, copy a Firefox/Chrome export (.html) to:");
+        p("fav.import", "Importieren", "Import");
+        p("fav.import.text", "Firefox-, Chrome- oder Edge-Lesezeichen (HTML-Export): Datei w\u00E4hlen oder den Inhalt unten einf\u00FCgen. Doppelte Adressen werden \u00FCbersprungen.",
+                "Firefox, Chrome or Edge bookmarks (HTML export): pick the file or paste its contents below. Duplicate addresses are skipped.");
+        p("fav.importgo", "Jetzt importieren", "Import now");
+        p("fav.msg.imported", "%d Lesezeichen neu importiert.", "%d bookmarks imported.");
+        p("fav.msg.exported", "Geschrieben nach: %s", "Written to: %s");
+        p("fav.msg.noexport", "Konnte die Datei nicht schreiben.", "Could not write the file.");
+        p("fav.msg.nofile", "Keine .html-Datei im Ordner gefunden.", "No .html file found in the folder.");
 
         // Toasts (TubeActivity)
         p("toast.vrbrowser", "Oculus Browser wird geöffnet …", "Opening the Oculus Browser …");

@@ -329,6 +329,12 @@ public final class ProxyServer {
         if (r.path.equals("/tube/set")) {
             String l = r.param("lang");
             if (l != null) { Prefs.setLang(l); Lang.use(Prefs.lang()); }
+            String o = r.param("orient");
+            if (o != null) Prefs.setOrient(o);
+            String fm = r.param("fmt");
+            if (fm != null) Prefs.setFmt(fm);
+            String mq = r.param("minq");
+            if (mq != null) Prefs.setMinQ(parseInt(mq, 480));
             String av = r.param("autovr");
             if (av != null) Prefs.setAutoVr("1".equals(av));
             if ("1".equals(r.param("clear"))) tube.clearCache();
@@ -339,6 +345,12 @@ public final class ProxyServer {
         }
         if (r.path.equals("/tube/settings")) {
             sendHtml(out, 200, TubePages.settings(r.param("next"), tube.cacheFiles()));
+            return;
+        }
+        // Lesezeichen (Stern). Aenderungen per GET von der eigenen Seite; Import per POST (Text im Body).
+        if (r.path.startsWith("/tube/fav")) {
+            if (!adult) { sendHtml(out, 200, TubePages.ageGate(full)); return; }
+            routeFav(r, out);
             return;
         }
         // Kodi/VLC schicken keine Cookies -> Playlist/Play ohne Abfrage (wurde vorher im Browser bestaetigt)
@@ -395,21 +407,21 @@ public final class ProxyServer {
                 if (url == null) { sendRedirect(out, vrOnly ? "/tube?vr=1" : "/tube"); return; }
                 if (t == null) t = SiteRegistry.forVideoUrl(url);
                 if (t == null) { sendRedirect(out, PageRewriter.page(url) + "&raw=1"); return; }
-                sendHtml(out, 200, TubePages.video(t, tube.video(t, url), parseInt(r.param("s"), -1), vrOnly));
+                sendHtml(out, 200, TubePages.video(t, TubeEngine.filtered(tube.video(t, url)), parseInt(r.param("s"), -1), vrOnly));
                 return;
             }
             case "/tube/vr": {
                 if (url == null) { sendRedirect(out, "/tube?vr=1"); return; }
                 if (t == null) t = SiteRegistry.forVideoUrl(url);
                 if (t == null) { sendRedirect(out, PageRewriter.page(url) + "&raw=1"); return; }
-                sendHtml(out, 200, TubePages.vrWatch(t, tube.video(t, url), parseInt(r.param("s"), -1)));
+                sendHtml(out, 200, TubePages.vrWatch(t, TubeEngine.filtered(tube.video(t, url)), parseInt(r.param("s"), -1)));
                 return;
             }
             case "/tube/play": {
                 if (url == null) { sendText(out, 400, "url fehlt"); return; }
                 if (t == null) t = SiteRegistry.forVideoUrl(url);
                 if (t == null) { sendText(out, 404, "Portal unbekannt"); return; }
-                TubeEngine.VideoInfo v = tube.video(t, url);
+                TubeEngine.VideoInfo v = TubeEngine.filtered(tube.video(t, url));
                 TubeEngine.Source s = TubeEngine.pickDefault(v.sources, parseInt(r.param("max"), v.vr ? 2160 : 1080));
                 if (s == null) { sendText(out, 404, v.error != null ? v.error : "kein Video"); return; }
                 sendRedirect(out, base + PageRewriter.raw(s.url, url));
@@ -427,6 +439,62 @@ public final class ProxyServer {
             }
             default:
                 sendRedirect(out, "/tube");
+        }
+    }
+
+    private void routeFav(Req r, OutputStream out) throws IOException {
+        String next = r.param("next");
+        if (next == null || !next.startsWith("/")) next = "/tube/fav";
+        switch (r.path) {
+            case "/tube/fav":
+                sendHtml(out, 200, TubePages.favorites(r.param("f"), r.param("m")));
+                return;
+            case "/tube/fav/add": {
+                String u = r.param("url");
+                if (u != null && !u.isEmpty()) Bookmarks.toggle(r.param("title"), u, r.param("app"), r.param("thumb"));
+                sendRedirect(out, next);
+                return;
+            }
+            case "/tube/fav/do": {
+                String op = r.param("op") == null ? "" : r.param("op");
+                String msg = null;
+                switch (op) {
+                    case "rename": Bookmarks.rename(r.param("id"), r.param("name")); break;
+                    case "move": Bookmarks.move(r.param("id"), r.param("folder")); break;
+                    case "del": Bookmarks.delete(r.param("id")); break;
+                    case "addfolder": Bookmarks.addFolder(r.param("name")); break;
+                    case "renamefolder": Bookmarks.renameFolder(r.param("old"), r.param("name")); break;
+                    case "delfolder": Bookmarks.deleteFolder(r.param("old")); break;
+                    case "exportfile": {
+                        String path = Bookmarks.writeExportFile();
+                        msg = path != null ? Lang.f("fav.msg.exported", path) : Lang.t("fav.msg.noexport");
+                        break;
+                    }
+                    case "importfile": {
+                        int n = Bookmarks.importFromExchangeDir();
+                        msg = n < 0 ? Lang.t("fav.msg.nofile") : Lang.f("fav.msg.imported", n);
+                        break;
+                    }
+                    default: break;
+                }
+                if (msg != null) next = "/tube/fav?m=" + PageRewriter.enc(msg);
+                sendRedirect(out, next);
+                return;
+            }
+            case "/tube/fav/import": {
+                String text = new String(r.body, "UTF-8");
+                int n = Bookmarks.importHtml(text);
+                sendBytes(out, 200, "text/plain; charset=utf-8", Lang.f("fav.msg.imported", n).getBytes("UTF-8"), "");
+                return;
+            }
+            case "/tube/fav/export": {
+                byte[] data = Bookmarks.exportHtml().getBytes("UTF-8");
+                sendBytes(out, 200, "text/html; charset=utf-8", data,
+                        "Content-Disposition: attachment; filename=\"gotube-bookmarks.html\"\r\n");
+                return;
+            }
+            default:
+                sendRedirect(out, "/tube/fav");
         }
     }
 
