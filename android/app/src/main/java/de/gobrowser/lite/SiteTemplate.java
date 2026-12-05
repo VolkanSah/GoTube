@@ -68,6 +68,17 @@ public final class SiteTemplate {
         public String key, search, searchFirst, vrSearch, vrSearchFirst;
     }
     public final List<Sort> sorts = new ArrayList<>();
+
+    /** Optional je Portal: eigenes Suchwort fuer die Ausrichtung, z.B. "orient": {"trans": "shemale"}. Standard: "gay" / "trans". */
+    public final java.util.Map<String, String> orientWords = new java.util.HashMap<>();
+
+    /** Suchwort der aktuell gewaehlten Ausrichtung ("" = Straight, nichts voranstellen). */
+    public String orientWord() {
+        String o = Prefs.orient();
+        if ("straight".equals(o)) return "";
+        String w = orientWords.get(o);
+        return w != null && !w.isEmpty() ? w : o;
+    }
     /** Kategorien: eine URL-Schablone mit {cat} und {page} + Liste der Kategorie-Kuerzel. */
     public String catUrl, catFirst;
     public final List<String[]> categories = new ArrayList<>();   // {slug, Anzeigename}
@@ -150,6 +161,13 @@ public final class SiteTemplate {
             x.vrSearchFirst = o.optString("vrSearchFirst", null);
             t.sorts.add(x);
         }
+        JSONObject orj = j.optJSONObject("orient");
+        if (orj != null) {
+            for (String k : new String[]{"gay", "trans"}) {
+                String w = orj.optString(k, "");
+                if (!w.isEmpty()) t.orientWords.put(k, w);
+            }
+        }
         JSONObject ca = j.optJSONObject("categories");
         if (ca != null) {
             t.catUrl = ca.getString("url");
@@ -227,6 +245,15 @@ public final class SiteTemplate {
     public String listUrl(String query, int page, int sec, int srt, String cat, String tag, boolean vrOnly) {
         boolean first = page <= pageStart;
         String tpl = null;
+        // Ausrichtung (Gay/Trans): Suchwort voranstellen. Tags/Kategorien werden zur Suche, Rubriken entfallen.
+        String ow = orientWord();
+        if (!ow.isEmpty()) {
+            String base = query != null && !query.trim().isEmpty() ? query.trim()
+                    : tag != null && !tag.trim().isEmpty() ? tag.trim().replace('-', ' ')
+                    : cat != null && !cat.isEmpty() ? categoryName(cat) : "";
+            query = (ow + " " + base).trim();
+            tag = null; cat = null; sec = -1;
+        }
         Section s = section(sec);
 
         if (query != null && !query.trim().isEmpty()) {

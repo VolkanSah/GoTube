@@ -27,6 +27,9 @@ final class ProxyBoot {
             @Override public void put(String key, String value) { sp.edit().putString(key, value).apply(); }
         });
         TubeEngine.cacheDir = new java.io.File(ctx.getCacheDir(), "lists");
+        Bookmarks.dir = ctx.getFilesDir();                                   // intern: bleibt bei App-Updates erhalten
+        java.io.File ex = ctx.getExternalFilesDir("bookmarks");              // .../files/bookmarks (adb push/pull)
+        if (ex != null) Bookmarks.exchangeDir = ex;
     }
 
     /** Portal-Vorlagen: eingebaute (assets/sites) + eigene im App-Ordner auf der Brille. */

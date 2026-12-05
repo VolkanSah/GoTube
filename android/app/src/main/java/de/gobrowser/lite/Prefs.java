@@ -45,4 +45,35 @@ final class Prefs {
     static boolean autoVr() { return "1".equals(get("autovr", "0")); }
 
     static void setAutoVr(boolean on) { put("autovr", on ? "1" : "0"); }
+
+    /** Videoformate: "mp4" = nur MP4 zeigen (HLS nur wenn es keine MP4 gibt), "both" = beide zeigen, MP4 zuerst (Standard), "hls" = beide, HLS bevorzugt. */
+    static String fmt() {
+        String v = get("fmt", "both");
+        return "mp4".equals(v) || "hls".equals(v) ? v : "both";
+    }
+    static void setFmt(String v) { put("fmt", "mp4".equals(v) || "hls".equals(v) ? v : "both"); }
+
+    /** Ausgeblendete Aufloesungen (Standard 144, 240, 360). Aufloesungen werden auf Stufen gerundet (TubeEngine.BUCKETS). */
+    static java.util.Set<Integer> qHidden() {
+        java.util.Set<Integer> out = new java.util.HashSet<Integer>();
+        for (String p : get("qoff", "144,240,360").split(",")) {
+            try { if (!p.trim().isEmpty()) out.add(Integer.parseInt(p.trim())); } catch (NumberFormatException ignored) {}
+        }
+        return out;
+    }
+
+    static void toggleQ(int h) {
+        java.util.Set<Integer> s = qHidden();
+        if (!s.remove(h)) s.add(h);
+        StringBuilder b = new StringBuilder();
+        for (int v : s) { if (b.length() > 0) b.append(','); b.append(v); }
+        put("qoff", b.length() == 0 ? "-" : b.toString());   // "-" = nichts ausgeblendet (leer waere = Standard)
+    }
+
+    /** "straight" = Alle/kein Filter (Standard), "gay" oder "trans". */
+    static String orient() {
+        String v = get("orient", "straight");
+        return "gay".equals(v) || "trans".equals(v) ? v : "straight";
+    }
+    static void setOrient(String v) { put("orient", "gay".equals(v) || "trans".equals(v) ? v : "straight"); }
 }
