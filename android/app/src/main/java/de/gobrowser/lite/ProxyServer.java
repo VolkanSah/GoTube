@@ -333,8 +333,8 @@ public final class ProxyServer {
             if (o != null) Prefs.setOrient(o);
             String fm = r.param("fmt");
             if (fm != null) Prefs.setFmt(fm);
-            String mq = r.param("minq");
-            if (mq != null) Prefs.setMinQ(parseInt(mq, 480));
+            String qt = r.param("qtoggle");
+            if (qt != null) Prefs.toggleQ(parseInt(qt, 0));
             String av = r.param("autovr");
             if (av != null) Prefs.setAutoVr("1".equals(av));
             if ("1".equals(r.param("clear"))) tube.clearCache();

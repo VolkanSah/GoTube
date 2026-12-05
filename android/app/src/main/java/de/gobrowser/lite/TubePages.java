@@ -46,35 +46,35 @@ public final class TubePages {
           + "--ac:#5b8cff;--vr:#a371ff;--er:#ff5d6c;--wa:#f5a524}"
           + "*{box-sizing:border-box}"
           + "html{-webkit-text-size-adjust:100%}"
-          + "body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.45 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}"
+          + "body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}"
           + "a{color:inherit;text-decoration:none}"
-          + "h1{font-size:28px;line-height:1.25;margin:6px 0 4px;font-weight:700}"
-          + "h2{font-size:21px;margin:30px 0 12px;font-weight:700}"
+          + "h1{font-size:22px;line-height:1.25;margin:4px 0 4px;font-weight:700}"
+          + "h2{font-size:18px;margin:24px 0 10px;font-weight:700}"
           + ".in-browser .app-only{display:none!important}.in-app .browser-only{display:none!important}"
           + ".wrap{max-width:1560px;margin:0 auto;padding:0 24px 56px}"
           // Kopfzeile (bleibt beim Scrollen oben)
-          + ".bar{position:sticky;top:0;z-index:50;background:#0b0d12;border-bottom:1px solid var(--bd)}"
-          + ".bar-in{display:flex;flex-wrap:wrap;align-items:center;padding:10px 24px 6px}"
-          + ".bar-in>*{margin:4px 10px 4px 0}"
+          + ".bar{background:#0b0d12;border-bottom:1px solid var(--bd)}"
+          + ".bar-in{display:flex;flex-wrap:wrap;align-items:center;padding:6px 24px}"
+          + ".bar-in>*{margin:3px 8px 3px 0}"
           + ".bar .btn{padding:0 12px;font-size:16px}"
-          + ".brand{font-size:25px;font-weight:800;letter-spacing:.3px;margin-right:20px}.brand b{color:var(--ac)}"
+          + ".brand{font-size:20px;font-weight:800;letter-spacing:.3px;margin-right:10px}.brand b{color:var(--ac)}"
           + ".search{display:flex;flex:1 1 440px;align-items:center;min-width:300px;margin-right:6px}"
           + ".search>*{margin-right:8px}.search>*:last-child{margin-right:0}"
-          + "input[type=text]{flex:1;min-width:140px;height:44px;padding:0 14px;font-size:18px;color:var(--tx);"
-          + "background:var(--s1);border:1px solid var(--bd);border-radius:10px}"
-          + "select{height:44px;padding:0 10px;font-size:17px;color:var(--tx);background:var(--s1);border:1px solid var(--bd);border-radius:10px}"
-          + ".btn{display:inline-block;height:44px;line-height:42px;padding:0 18px;font-size:17px;font-weight:600;color:var(--tx);"
-          + "background:var(--s2);border:1px solid var(--bd);border-radius:10px;cursor:pointer;white-space:nowrap;text-align:center;font-family:inherit}"
+          + "input[type=text]{flex:1;min-width:140px;height:34px;padding:0 12px;font-size:15px;color:var(--tx);"
+          + "background:var(--s1);border:1px solid var(--bd);border-radius:8px}"
+          + "select{height:34px;padding:0 8px;font-size:15px;color:var(--tx);background:var(--s1);border:1px solid var(--bd);border-radius:10px}"
+          + ".btn{display:inline-block;height:34px;line-height:32px;padding:0 13px;font-size:15px;font-weight:600;color:var(--tx);"
+          + "background:var(--s2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;white-space:nowrap;text-align:center;font-family:inherit}"
           + ".btn.pri,.btn.on{background:var(--ac);border-color:var(--ac);color:#fff}"
           + ".btn.vr{background:rgba(163,113,255,.15);border-color:rgba(163,113,255,.55);color:#dccbff}"
           + ".btn.vr.on{background:var(--vr);border-color:var(--vr);color:#fff}"
           + ".btn.danger{color:#ffb8bf;border-color:rgba(255,93,108,.45)}"
-          + ".btn.big{height:56px;line-height:54px;font-size:20px;padding:0 26px}"
+          + ".btn.big{height:40px;line-height:38px;font-size:16px;padding:0 18px}.ib{width:34px;padding:0}.ic{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic.fill{fill:currentColor;stroke:none}.btn.starred{color:#ffcf4d}.sp{display:inline-block;width:14px}.chip.off{background:transparent;border-style:dashed;color:var(--mu);text-decoration:line-through}"
           + ".btn.dis{opacity:.4;pointer-events:none}"
           + ".sw{display:inline-block;position:relative;cursor:pointer;margin:0}"
           + ".sw input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}"
-          + ".sw span{display:inline-block;height:44px;line-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--bd);"
-          + "background:var(--s2);font-weight:600;font-size:17px}"
+          + ".sw span{display:inline-block;height:34px;line-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--bd);"
+          + "background:var(--s2);font-weight:600;font-size:15px}"
           + ".sw input:checked+span{background:var(--vr);border-color:var(--vr);color:#fff}"
           + ".sw input:focus+span{outline:3px solid #fff;outline-offset:2px}"
           // Portal-Tabs
@@ -82,10 +82,10 @@ public final class TubePages {
           + ".tab{flex:none;padding:9px 16px 8px;margin-right:2px;color:var(--mu);font-weight:600;font-size:16px;border-bottom:3px solid transparent}"
           + ".tab.on{color:var(--tx)}"
           // Filter-Pillen
-          + ".chips{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 4px}"
-          + ".chips>*{margin:0 8px 8px 0}"
-          + ".lbl{color:var(--mu);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;min-width:74px}"
-          + ".chip{display:inline-block;height:38px;line-height:36px;padding:0 16px;font-size:16px;border-radius:19px;"
+          + ".chips{display:flex;flex-wrap:wrap;align-items:center;margin:8px 0 2px}"
+          + ".chips>*{margin:0 6px 6px 0}"
+          + ".lbl{color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;min-width:66px}"
+          + ".chip{display:inline-block;height:30px;line-height:28px;padding:0 12px;font-size:14px;border-radius:15px;"
           + "border:1px solid var(--bd);background:var(--s1);color:var(--tx);white-space:nowrap}"
           + ".chip.on{background:var(--ac);border-color:var(--ac);color:#fff}"
           + ".chip.vr{border-color:rgba(163,113,255,.55);color:#dccbff}.chip.vr.on{background:var(--vr);border-color:var(--vr);color:#fff}"
@@ -101,7 +101,7 @@ public final class TubePages {
           + ".bd{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.7px;"
           + "background:rgba(0,0,0,.68);color:#fff}.bd.vr{background:var(--vr)}"
           + ".dur{position:absolute;right:8px;bottom:8px;padding:1px 8px;border-radius:6px;font-size:13px;background:rgba(0,0,0,.78)}"
-          + ".tt{margin-top:9px;font-size:16px;line-height:1.35;height:2.7em;overflow:hidden}"
+          + ".tt{margin-top:7px;font-size:15px;line-height:1.35;height:2.7em;overflow:hidden}"
           + ".mt{margin-top:2px;font-size:13px;color:var(--mu)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}"
           + ".card:focus,.site-main:focus{outline:none}.card:focus .th{outline:4px solid #fff;outline-offset:2px}"
           // Portal-Kacheln (Start)
@@ -212,6 +212,19 @@ public final class TubePages {
     }
 
     /** Kopfzeile: Logo, Suche (mit VR-Schalter), Zurueck, Sprache, Einstellungen, Beenden + Portal-Tabs. */
+    private static String ic(String path) {
+        return "<svg class='ic' viewBox='0 0 24 24'>" + path + "</svg>";
+    }
+
+    private static final String IC_BACK = "<path d='M15 5l-7 7 7 7'/>";
+    private static final String IC_HOME = "<path d='M3 11l9-8 9 8'/><path d='M5 10v10h5v-6h4v6h5V10'/>";
+    private static final String IC_STAR = "<path d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/>";
+    private static final String IC_SET = "<circle cx='9' cy='7' r='2'/><path d='M3 7h4M11 7h10'/><circle cx='15' cy='17' r='2'/><path d='M3 17h10M17 17h4'/>";
+    private static final String IC_POWER = "<path d='M12 3v9'/><path d='M6.3 6.8a8 8 0 1 0 11.4 0'/>";
+    private static final String IC_VR = "<path d='M3 8h18v7a3 3 0 0 1-3 3h-3l-1.5-2h-3L9 18H6a3 3 0 0 1-3-3z'/>";
+    private static final String IC_SEARCH = "<circle cx='11' cy='11' r='6'/><path d='M16 16l5 5'/>";
+
+    /** Schlanke Kopfzeile in EINER Zeile (scrollt mit): Logo, Suche, Icons. Keine Portal-Leiste mehr – Portale ueber das Haus-Icon. */
     private static String header(String siteId, String q, boolean vr, String curPath) {
         String cur = curPath != null && curPath.startsWith("/") ? curPath : "/tube";
         String otherLang = Lang.en() ? "de" : "en";
@@ -228,29 +241,21 @@ public final class TubePages {
         b.append("</select>");
         b.append("<label class='sw'><input type='checkbox' name='vr' value='1'").append(vr ? " checked" : "")
          .append("><span>VR</span></label>");
-        b.append("<button class='btn pri'>").append(e(L("search.go"))).append("</button></form>");
-        b.append("<a class='btn' href='#' onclick='return gtBack()'>◀ ").append(e(L("nav.back"))).append("</a>");
-        b.append("<a class='btn vr app-only' href='/tube/open-vr?path=").append(enc(cur)).append("'>").append(e(L("nav.vrbrowser"))).append("</a>");
+        b.append("<button class='btn pri ib' title='").append(e(L("search.go"))).append("'>").append(ic(IC_SEARCH)).append("</button></form>");
+        b.append("<a class='btn ib' title='").append(e(L("nav.back"))).append("' href='#' onclick='return gtBack()'>").append(ic(IC_BACK)).append("</a>");
+        b.append("<a class='btn ib' title='").append(e(L("nav.home"))).append("' href='").append(homeHref(vr)).append("'>").append(ic(IC_HOME)).append("</a>");
+        b.append("<a class='btn ib vr app-only' title='").append(e(L("nav.vrbrowser"))).append("' href='/tube/open-vr?path=").append(enc(cur)).append("'>").append(ic(IC_VR)).append("</a>");
         String o = Prefs.orient();
         String nextO = "straight".equals(o) ? "gay" : "gay".equals(o) ? "trans" : "straight";
-        b.append("<a class='btn' title='").append(e(L("lbl.orient"))).append("' href='/tube/set?orient=").append(nextO).append("&next=").append(enc(cur)).append("'>")
-         .append(e(L("orient." + o))).append("</a>");
-        b.append("<a class='btn' href='/tube/fav'><span class='star'>\u2605</span> ").append(Bookmarks.count()).append("</a>");
+        b.append("<a class='btn").append("straight".equals(o) ? "" : " pri").append("' title='").append(e(L("lbl.orient"))).append("' href='/tube/set?orient=").append(nextO)
+         .append("&next=").append(enc(cur)).append("'>").append(e(L("orient." + o))).append("</a>");
+        b.append("<a class='btn' title='").append(e(L("nav.fav"))).append("' href='/tube/fav'>").append(ic(IC_STAR).replace("class='ic'", "class='ic'"))
+         .append(" ").append(Bookmarks.count()).append("</a>");
         b.append("<a class='btn' href='/tube/set?lang=").append(otherLang).append("&next=").append(enc(cur)).append("'>")
          .append(otherLang.toUpperCase(Locale.ROOT)).append("</a>");
-        b.append("<a class='btn' href='").append(settingsHref(cur)).append("'>").append(e(L("nav.settings"))).append("</a>");
-        b.append("<a class='btn danger' href='/tube/quit'>").append(e(L("nav.quit"))).append("</a>");
-        b.append("</div><nav class='tabs'>");
-        b.append("<a class='tab").append(siteId == null ? " on" : "").append("' style='border-bottom-color:")
-         .append(siteId == null ? "#5b8cff" : "transparent").append("' href='").append(homeHref(vr)).append("'>")
-         .append(e(L("nav.home"))).append("</a>");
-        for (SiteTemplate t : SiteRegistry.all()) {
-            boolean on = t.id.equals(siteId);
-            b.append("<a class='tab").append(on ? " on" : "").append("' style='border-bottom-color:")
-             .append(on ? e(t.color) : "transparent").append("' href='").append(listHref(t.id, null, -1, -1, null, null, vr))
-             .append("'>").append(e(t.name)).append("</a>");
-        }
-        return b.append("</nav></header>").toString();
+        b.append("<a class='btn ib' title='").append(e(L("nav.settings"))).append("' href='").append(settingsHref(cur)).append("'>").append(ic(IC_SET)).append("</a>");
+        b.append("<a class='btn ib danger' title='").append(e(L("nav.quit"))).append("' href='/tube/quit'>").append(ic(IC_POWER)).append("</a>");
+        return b.append("</div></header>").toString();
     }
 
     private static String crumbs(SiteTemplate t, boolean vr, String last) {
@@ -309,10 +314,11 @@ public final class TubePages {
             b.append("<a class='chip").append(fv.equals(Prefs.fmt()) ? " on" : "").append("' href='/tube/set?fmt=").append(fv).append("&next=").append(sn).append("'>").append(e(L("fmt." + fv))).append("</a>");
         }
         b.append("</div>");
-        b.append("<h2>").append(e(L("set.minq"))).append("</h2><p class='meta'>").append(e(L("set.minq.text"))).append("</p><div class='chips'>");
-        for (int qv : new int[]{0, 480, 720, 1080}) {
-            b.append("<a class='chip").append(qv == Prefs.minQ() ? " on" : "").append("' href='/tube/set?minq=").append(qv).append("&next=").append(sn).append("'>")
-             .append(qv == 0 ? e(L("minq.all")) : qv + "p+").append("</a>");
+        b.append("<h2>").append(e(L("set.q"))).append("</h2><p class='meta'>").append(e(L("set.q.text"))).append("</p><div class='chips'>");
+        for (int qv : TubeEngine.BUCKETS) {
+            boolean off = Prefs.qHidden().contains(qv);
+            b.append("<a class='chip").append(off ? " off" : " on").append("' href='/tube/set?qtoggle=").append(qv).append("&next=").append(sn).append("'>")
+             .append(qv == 2160 ? "4K" : qv + "p").append("</a>");
         }
         b.append("</div>");
         b.append("<h2>").append(e(L("set.cache"))).append("</h2><p class='meta'>").append(e(Lang.f("set.cache.text", cacheFiles))).append("</p><div class='chips'>")
@@ -327,8 +333,8 @@ public final class TubePages {
     private static String starBtn(String url, String title, String thumb, String app, String next) {
         boolean on = Bookmarks.findByUrl(url) != null;
         return "<a class='btn" + (on ? " starred" : "") + "' href='/tube/fav/add?url=" + enc(url) + "&title=" + enc(title)
-             + "&thumb=" + enc(thumb) + "&app=" + enc(app) + "&next=" + enc(next) + "'><span class='star'>"
-             + (on ? "★" : "☆") + "</span> " + e(L(on ? "fav.saved" : "fav.save")) + "</a>";
+             + "&thumb=" + enc(thumb) + "&app=" + enc(app) + "&next=" + enc(next) + "'>"
+             + "<svg class='ic" + (on ? " fill" : "") + "' viewBox='0 0 24 24'>" + IC_STAR + "</svg> " + e(L(on ? "fav.saved" : "fav.save")) + "</a>";
     }
 
     private static String favHref(Bookmarks.Item it) {
@@ -698,7 +704,6 @@ public final class TubePages {
              .append("'>").append(e(L("video.ext"))).append("</a>");
             b.append("<a id='vrfs' class='btn big vr browser-only' href='#' onclick='return vrFs()'>").append(e(L("video.vrfs"))).append("</a>");
             b.append("<a class='btn browser-only' href='").append(vrWatchPath).append("'>").append(e(L("video.cinema"))).append("</a>");
-            b.append(starBtn(v.pageUrl, v.title, v.poster == null ? "" : PageRewriter.raw(v.poster, v.pageUrl), "", curPath));
             b.append("</div>");
 
             b.append("<div class='player'><video id='v' controls preload='metadata' playsinline");
@@ -717,6 +722,7 @@ public final class TubePages {
                  .append("' data-hls='").append(sc.hls ? "1" : "0")
                  .append("' onclick='return sw(this)'>").append(e(sc.label)).append("</a>");
             }
+            b.append("<span class='sp'></span>").append(starBtn(v.pageUrl, v.title, v.poster == null ? "" : PageRewriter.raw(v.poster, v.pageUrl), "", curPath));
             b.append("</div>");
 
             if (!v.tags.isEmpty()) {

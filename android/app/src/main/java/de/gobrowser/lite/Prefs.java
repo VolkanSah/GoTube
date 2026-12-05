@@ -53,13 +53,24 @@ final class Prefs {
     }
     static void setFmt(String v) { put("fmt", "mp4".equals(v) || "hls".equals(v) ? v : "both"); }
 
-    /** Kleinste angezeigte Aufloesung in Pixeln (0 = alles zeigen). Standard 480. */
-    static int minQ() {
-        try { return Math.max(0, Integer.parseInt(get("minq", "480"))); } catch (NumberFormatException e) { return 480; }
+    /** Ausgeblendete Aufloesungen (Standard 144, 240, 360). Aufloesungen werden auf Stufen gerundet (TubeEngine.BUCKETS). */
+    static java.util.Set<Integer> qHidden() {
+        java.util.Set<Integer> out = new java.util.HashSet<Integer>();
+        for (String p : get("qoff", "144,240,360").split(",")) {
+            try { if (!p.trim().isEmpty()) out.add(Integer.parseInt(p.trim())); } catch (NumberFormatException ignored) {}
+        }
+        return out;
     }
-    static void setMinQ(int h) { put("minq", String.valueOf(Math.max(0, h))); }
 
-    /** "straight" (Standard), "gay" oder "trans". */
+    static void toggleQ(int h) {
+        java.util.Set<Integer> s = qHidden();
+        if (!s.remove(h)) s.add(h);
+        StringBuilder b = new StringBuilder();
+        for (int v : s) { if (b.length() > 0) b.append(','); b.append(v); }
+        put("qoff", b.length() == 0 ? "-" : b.toString());   // "-" = nichts ausgeblendet (leer waere = Standard)
+    }
+
+    /** "straight" = Alle/kein Filter (Standard), "gay" oder "trans". */
     static String orient() {
         String v = get("orient", "straight");
         return "gay".equals(v) || "trans".equals(v) ? v : "straight";

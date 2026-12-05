@@ -789,16 +789,24 @@ public final class TubeEngine {
      * HLS nur, wenn es keine brauchbare MP4 gibt.
      */
     /** Sicht nach den App-Einstellungen: Format (mp4/both/hls), Mindestaufloesung, Duplikate raus. Original bleibt unveraendert. */
+    static final int[] BUCKETS = {144, 240, 360, 480, 720, 1080, 1440, 2160};
+
+    /** Aufloesung auf die naechste Stufe oben runden (406 -> 480, 1088 -> 1080). */
+    static int bucket(int h) {
+        for (int b : BUCKETS) if (h <= b) return b;
+        return 2160;
+    }
+
     public static VideoInfo filtered(VideoInfo v) {
         String fmt = Prefs.fmt();
-        int minq = Prefs.minQ();
+        Set<Integer> hide = Prefs.qHidden();
         boolean anyMp4 = false;
         for (Source s : v.sources) if (!s.hls) anyMp4 = true;
         List<Source> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         for (Source s : v.sources) {
             if (s.hls && "mp4".equals(fmt) && anyMp4) continue;
-            if (s.height > 0 && s.height < minq) continue;
+            if (s.height > 0 && hide.contains(bucket(s.height))) continue;
             if (!seen.add((s.hls ? "h" : "m") + s.height + "|" + s.label)) continue;
             out.add(s);
         }

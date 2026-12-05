@@ -41,7 +41,7 @@ public class TubeActivity extends Activity {
 
     static final String BASE = "http://127.0.0.1:" + ProxyServer.PORT;
     static final String HOME = BASE + "/tube";
-    static final String UA_MARK = " GoTubeApp/2.4";
+    static final String UA_MARK = " GoTubeApp/2.4.1";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private FrameLayout root;

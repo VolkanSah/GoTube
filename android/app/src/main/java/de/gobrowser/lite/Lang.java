@@ -146,22 +146,21 @@ final class Lang {
 
         // Ausrichtung, Format, Qualitaet
         p("lbl.orient", "Ausrichtung", "Orientation");
-        p("orient.straight", "Straight", "Straight");
+        p("orient.straight", "Alle", "All");
         p("orient.gay", "Gay", "Gay");
         p("orient.trans", "Trans", "Trans");
         p("set.orient", "Ausrichtung", "Orientation");
-        p("set.orient.text", "Filtert Startseite, Suche, Tags und Kategorien auf Gay oder Trans (das Suchwort wird allen Portalen vorangestellt). Standard: Straight.",
-                "Switches home, search, tags and categories to Gay or Trans (the keyword is prefixed on every site). Default: Straight.");
+        p("set.orient.text", "Alle = kein Filter, es wird global gesucht (Standard). Gay oder Trans stellt Startseite, Suche, Tags und Kategorien darauf um (das Suchwort wird jedem Portal vorangestellt).",
+                "All = no filter, search everything (default). Gay or Trans switches home, search, tags and categories (the keyword is prefixed on every site).");
         p("set.fmt", "Videoformat", "Video format");
         p("set.fmt.text", "Die Go spielt nur MP4, Quest kann meist auch HLS. Standard: beide zeigen, MP4 zuerst.",
                 "The Go plays MP4 only, Quest usually handles HLS too. Default: show both, MP4 first.");
         p("fmt.mp4", "Nur MP4 (HLS nur, wenn es keine MP4 gibt)", "MP4 only (HLS only if no MP4 exists)");
         p("fmt.both", "MP4 und HLS (MP4 zuerst)", "MP4 and HLS (MP4 first)");
         p("fmt.hls", "HLS bevorzugen", "Prefer HLS");
-        p("set.minq", "Kleinste Qualit\u00E4t", "Lowest quality shown");
-        p("set.minq.text", "Auf der VR-Brille bringen 240p/360p wenig. Standard: ab 480p. Gibt es nichts Besseres, bleibt die beste vorhandene Qualit\u00E4t.",
-                "240p/360p look poor in a headset. Default: 480p and up. If nothing better exists, the best available stays.");
-        p("minq.all", "Alle", "All");
+        p("set.q", "Qualit\u00E4ten ausblenden", "Hide qualities");
+        p("set.q.text", "Tippe die Aufl\u00F6sungen an, die du NICHT sehen willst (durchgestrichen = ausgeblendet). Standard: 144p, 240p und 360p aus. Gibt es nichts anderes, bleibt die beste vorhandene Qualit\u00E4t.",
+                "Tap the resolutions you do NOT want to see (struck through = hidden). Default: 144p, 240p and 360p hidden. If nothing else exists, the best available stays.");
 
         // Lesezeichen
         p("nav.fav", "Lesezeichen", "Bookmarks");
