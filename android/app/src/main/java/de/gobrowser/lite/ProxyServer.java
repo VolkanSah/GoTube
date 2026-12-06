@@ -49,7 +49,6 @@ import okhttp3.ResponseBody;
 public final class ProxyServer {
 
     public static final int PORT = 8080;
-    public static volatile boolean keepCss = true;     // Turbo vs. Lesemodus
     public static volatile String providerInfo = "unbekannt";
     public static volatile Runnable onQuit;            // Beenden-Hook fuer Android-Activity/Service
 
@@ -67,7 +66,7 @@ public final class ProxyServer {
             new ThreadPoolExecutor.CallerRunsPolicy());
     private volatile ServerSocket server;
 
-    private ProxyServer(OkHttpClient http) { this.http = http; this.tube = new TubeEngine(http); Network.init(http); }
+    private ProxyServer(OkHttpClient http) { this.http = http; this.tube = new TubeEngine(http); }
 
     /** Idempotent: startet den Server genau einmal und wartet, bis der Port offen ist. */
     public static synchronized ProxyServer startOnce(OkHttpClient http) {
@@ -137,16 +136,16 @@ public final class ProxyServer {
             OutputStream out = client.getOutputStream();
             Req r = parse(in);
             if (r == null) return;
-            // Go Tube ist auch als System-/WLAN-Proxy neutral: Fremdes wird unveraendert durchgereicht
-            if ("CONNECT".equals(r.method)) { Passthrough.tunnel(client, in, out, r.target, pool); return; }
-            if (r.absolute) {
-                java.net.URI u = null;
-                try { u = java.net.URI.create(r.target); } catch (IllegalArgumentException ignored) {}
-                int port = u == null ? -1 : (u.getPort() > 0 ? u.getPort() : 80);
-                if (u == null || u.getHost() == null || !Passthrough.isSelf(u.getHost(), port)) {
-                    Passthrough.forward(client, in, out, r.method, r.target, r.version, r.rawHeaders, r.body, pool);
-                    return;
-                }
+            // GoTube ist KEIN Proxy. Anfragen im Proxy-Format (CONNECT oder "GET http://fremder-host/...") werden
+            // abgelehnt und nie weitergereicht. Wer 127.0.0.1:8080 als WLAN-/System-Proxy eingetragen hat, muss das entfernen.
+            if ("CONNECT".equals(r.method) || (r.absolute && !isSelfTarget(r.target))) {
+                byte[] msg = ("GoTube is not a proxy. Remove 127.0.0.1:8080 from the Wi-Fi proxy settings.\n"
+                        + "GoTube ist kein Proxy. Bitte 127.0.0.1:8080 aus den WLAN-Proxy-Einstellungen entfernen.\n").getBytes("UTF-8");
+                out.write(("HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + msg.length
+                        + "\r\nConnection: close\r\n\r\n").getBytes("ISO-8859-1"));
+                out.write(msg);
+                out.flush();
+                return;
             }
             route(r, out);
             out.flush();
@@ -233,59 +232,14 @@ public final class ProxyServer {
         switch (r.path) {
             case "/":
             case "/start":
-                sendHtml(out, 200, Pages.start(keepCss));
-                return;
-            case "/p":
-            case "/fetch":
-                if (url == null) { sendHtml(out, 400, Pages.wrap("Fehler", "url fehlt")); return; }
-                SiteTemplate known = SiteRegistry.forVideoUrl(url);
-                if (known != null && !"1".equals(r.param("raw"))) {
-                    sendRedirect(out, "/tube/v?site=" + PageRewriter.enc(known.id) + "&url=" + PageRewriter.enc(url));
-                    return;
-                }
-                fetchPage(r, out, url, null, null);
+                sendRedirect(out, "/tube");
                 return;
             case "/r":
                 if (url == null) { sendText(out, 400, "url fehlt"); return; }
                 fetchRaw(r, out, url, r.param("ref"));
                 return;
-            case "/watch":
-                sendHtml(out, 200, Pages.player(url, r.param("ref"), r.param("label")));
-                return;
-            case "/form": {
-                String target = r.param("__gob_target");
-                if (target == null) { sendText(out, 400, "Ziel fehlt"); return; }
-                StringBuilder qs = new StringBuilder();
-                for (String[] p : r.params) {
-                    if (p[0].equals("__gob_target")) continue;
-                    if (qs.length() > 0) qs.append('&');
-                    qs.append(PageRewriter.enc(p[0])).append('=').append(PageRewriter.enc(p[1]));
-                }
-                String base = target.contains("?") ? target.substring(0, target.indexOf('?')) : target;
-                fetchPage(r, out, qs.length() > 0 ? base + "?" + qs : base, null, null);
-                return;
-            }
-            case "/post":
-                if (url == null) { sendText(out, 400, "url fehlt"); return; }
-                String ct = r.headers.containsKey("content-type") ? r.headers.get("content-type")
-                        : "application/x-www-form-urlencoded";
-                fetchPage(r, out, url, r.body, ct);
-                return;
-            case "/go": {
-                String q = r.param("q");
-                sendRedirect(out, PageRewriter.page(smartUrl(q == null ? "" : q)));
-                return;
-            }
-            case "/mode":
-                keepCss = !"lite".equals(r.param("m"));
-                if (r.param("back") != null) sendRedirect(out, r.param("back"));
-                else sendText(out, 200, keepCss ? "turbo" : "lite");
-                return;
             case "/log":
                 sendHtml(out, 200, Pages.log(ProxyLog.dump()));
-                return;
-            case "/tls":
-                tlsTest(out);
                 return;
             case "/ping":
                 sendText(out, 200, "ok");
@@ -406,14 +360,14 @@ public final class ProxyServer {
             case "/tube/v": {
                 if (url == null) { sendRedirect(out, vrOnly ? "/tube?vr=1" : "/tube"); return; }
                 if (t == null) t = SiteRegistry.forVideoUrl(url);
-                if (t == null) { sendRedirect(out, PageRewriter.page(url) + "&raw=1"); return; }
+                if (t == null) { sendRedirect(out, url.startsWith("http://") || url.startsWith("https://") ? url : "/tube"); return; }
                 sendHtml(out, 200, TubePages.video(t, TubeEngine.filtered(tube.video(t, url)), parseInt(r.param("s"), -1), vrOnly));
                 return;
             }
             case "/tube/vr": {
                 if (url == null) { sendRedirect(out, "/tube?vr=1"); return; }
                 if (t == null) t = SiteRegistry.forVideoUrl(url);
-                if (t == null) { sendRedirect(out, PageRewriter.page(url) + "&raw=1"); return; }
+                if (t == null) { sendRedirect(out, url.startsWith("http://") || url.startsWith("https://") ? url : "/tube"); return; }
                 sendHtml(out, 200, TubePages.vrWatch(t, TubeEngine.filtered(tube.video(t, url)), parseInt(r.param("s"), -1)));
                 return;
             }
@@ -525,12 +479,42 @@ public final class ProxyServer {
         try { return s == null ? def : Integer.parseInt(s.trim()); } catch (NumberFormatException e) { return def; }
     }
 
-    /** Eingabe -> URL. Kein Punkt oder Leerzeichen drin = Suche. */
-    public static String smartUrl(String q) {
-        q = q.trim();
-        if (q.matches("(?i)^https?://.*")) return q;
-        if (!q.contains(" ") && q.matches("^[\\w.-]+\\.[a-zA-Z]{2,}(:\\d+)?(/.*)?$")) return "https://" + q;
-        return "https://html.duckduckgo.com/html/?q=" + PageRewriter.enc(q);
+    private static boolean isSelfTarget(String target) {
+        try {
+            java.net.URI u = java.net.URI.create(target);
+            String h = u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.ROOT);
+            int port = u.getPort() > 0 ? u.getPort() : 80;
+            return port == PORT && (h.equals("127.0.0.1") || h.equals("localhost") || h.equals("[::1]") || h.equals("::1"));
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Schutz vor Missbrauch: GoTube holt NUR Adressen im oeffentlichen Internet. Heimnetz (192.168.x.x, 10.x, 172.16-31.x),
+     * Loopback, Link-Local und CGNAT werden abgelehnt, damit weder eine Webseite noch ein Link GoTube als Tuer ins eigene
+     * Netz benutzen kann. (Gilt fuer Videostroeme und Portalabrufe.)
+     */
+    static boolean isPublicHost(String host) {
+        if (host == null || host.isEmpty()) return false;
+        try {
+            for (InetAddress a : InetAddress.getAllByName(host)) {
+                if (a.isAnyLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress()
+                        || a.isMulticastAddress()) return false;
+                byte[] b = a.getAddress();
+                if (b.length == 4 && (b[0] & 0xFF) == 100 && (b[1] & 0xC0) == 64) return false;      // 100.64.0.0/10
+                if (b.length == 16 && (b[0] & 0xFE) == 0xFC) return false;                            // fc00::/7
+            }
+            return true;
+        } catch (java.net.UnknownHostException e) {
+            return true;      // Namensfehler meldet der eigentliche Abruf verstaendlich
+        }
+    }
+
+    static void requirePublic(String url) throws IOException {
+        String host;
+        try { host = java.net.URI.create(url).getHost(); } catch (IllegalArgumentException e) { throw new IOException("ungueltige URL"); }
+        if (!isPublicHost(host)) throw new IOException("Lokale Adressen werden von GoTube nicht geholt: " + host);
     }
 
     // ------------------------------------------------------------------ Seiten
@@ -540,76 +524,13 @@ public final class ProxyServer {
                 .header("Accept-Language", "de-DE,de;q=0.9,en;q=0.8");
     }
 
-    private void fetchPage(Req r, OutputStream out, String url, byte[] postBody, String postType)
-            throws IOException {
-        long t0 = System.currentTimeMillis();
-        Request.Builder rb;
-        try {
-            rb = baseRequest(url).header("Accept",
-                    "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8");
-        } catch (IllegalArgumentException e) {
-            sendHtml(out, 400, Pages.error(url, e));
-            return;
-        }
-        if (postBody != null) rb.post(RequestBody.create(postBody, MediaType.parse(postType)));
-        String range = r.headers.get("range");
-
-        Response resp;
-        try {
-            resp = http.newCall(rb.build()).execute();
-        } catch (Exception e) {
-            ProxyLog.e("Laden " + url, e);
-            sendHtml(out, 502, Pages.error(url, e));
-            return;
-        }
-        try {
-            ResponseBody body = resp.body();
-            String finalUrl = resp.request().url().toString();
-            String ctype = resp.header("Content-Type", "");
-            boolean isHtml = ctype.isEmpty() || ctype.contains("html");
-
-            if (!isHtml) {
-                // Kein HTML (z.B. direkter MP4-Link) -> neu mit Range durchreichen
-                resp.close();
-                fetchRaw(r, out, finalUrl, null);
-                return;
-            }
-            byte[] bytes = readLimited(body.byteStream(), MAX_HTML);
-            Charset cs = body.contentType() != null ? body.contentType().charset(null) : null;
-            String rawHtml = new String(bytes, cs != null ? cs : Charset.forName("UTF-8"));
-
-            if (!resp.isSuccessful() && resp.code() != 404) {
-                ProxyLog.i("HTTP " + resp.code() + " " + url);
-                if (rawHtml.contains("cf-chl") || rawHtml.contains("challenge-platform")
-                        || rawHtml.contains("Just a moment")) {
-                    sendHtml(out, 200, Pages.httpError(url, resp.code(),
-                            "Cloudflare-Challenge erkannt – diese Seite verlangt einen echten Browser mit JavaScript."));
-                    return;
-                }
-            }
-
-            Document doc = Jsoup.parse(rawHtml, finalUrl);
-            List<VideoExtractor.Video> videos = VideoExtractor.extract(http, finalUrl, rawHtml, doc);
-            String html = PageRewriter.rewrite(doc, finalUrl, videos, keepCss);
-            sendHtml(out, 200, html);
-            ProxyLog.i("OK " + resp.code() + " " + finalUrl + " (" + bytes.length / 1024 + " KB -> "
-                    + html.length() / 1024 + " KB, " + videos.size() + " Videos, "
-                    + (System.currentTimeMillis() - t0) + " ms, " + resp.protocol() + ")");
-        } catch (SocketException se) {
-            throw se;
-        } catch (Exception e) {
-            ProxyLog.e("Verarbeiten " + url, e);
-            sendHtml(out, 500, Pages.error(url, e));
-        } finally {
-            resp.close();
-        }
-    }
-
     // ------------------------------------------------------------------ Dateien / Medien
     private void fetchRaw(Req r, OutputStream out, String url, String ref) throws IOException {
         Request.Builder rb;
         try { rb = baseRequest(url).header("Accept", "*/*"); }
         catch (IllegalArgumentException e) { sendText(out, 400, "ungueltige URL"); return; }
+        try { requirePublic(url); }
+        catch (IOException e) { sendText(out, 403, e.getMessage()); return; }
 
         if (ref == null) ref = refererFromClient(r);
         if (ref != null) rb.header("Referer", ref);
@@ -619,6 +540,7 @@ public final class ProxyServer {
         Response resp;
         try {
             resp = http.newCall(rb.build()).execute();
+            requirePublic(resp.request().url().toString());      // auch nach Weiterleitungen
         } catch (Exception e) {
             ProxyLog.e("Datei " + url, e);
             sendText(out, 502, "Fehler: " + e.getMessage());
@@ -705,21 +627,7 @@ public final class ProxyServer {
     }
 
     // ------------------------------------------------------------------ TLS-Test
-    private void tlsTest(OutputStream out) throws IOException {
-        String result;
-        boolean ok = false;
-        try (Response resp = http.newCall(baseRequest("https://www.howsmyssl.com/a/check").build()).execute()) {
-            JSONObject j = new JSONObject(resp.body().string());
-            String ver = j.optString("tls_version");
-            ok = ver.contains("1.3");
-            result = "Proxy verbindet mit " + ver + " · Bewertung: " + j.optString("rating")
-                    + " · HTTP-Protokoll: " + resp.protocol();
-        } catch (Exception e) {
-            result = "Test fehlgeschlagen: " + Network.explain(e);
-        }
-        ProxyLog.i("TLS-Test: " + result);
-        sendHtml(out, 200, Pages.tls(providerInfo, result, ok));
-    }
+
 
     // ------------------------------------------------------------------ Antwort-Helfer
     private static byte[] readLimited(InputStream is, int max) throws IOException {

@@ -24,8 +24,8 @@ done
 J=$APP/java/de/gobrowser/lite
 javac --release 8 -nowarn -encoding UTF-8 -cp "lib/*" -d out DesktopMain.java \
   $J/ProxyLog.java $J/VideoExtractor.java $J/PageRewriter.java $J/Pages.java $J/ProxyServer.java \
-  $J/SiteTemplate.java $J/SiteRegistry.java $J/TubeEngine.java $J/TubePages.java \
-  $J/Network.java $J/Passthrough.java $J/CaBundle.java 2>&1 | grep -v "^Note:" || true
+  $J/SiteTemplate.java $J/SiteRegistry.java $J/TubeEngine.java $J/TubePages.java $J/Prefs.java $J/Lang.java $J/Bookmarks.java \
+  $J/Network.java $J/CaBundle.java 2>&1 | grep -v "^Note:" || true
 
 PEM=$APP/assets/cacert.pem
 SITES=$APP/assets/sites

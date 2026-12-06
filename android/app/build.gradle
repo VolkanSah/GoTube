@@ -11,8 +11,8 @@ android {
         applicationId "de.gobrowser.lite"
         minSdk 25
         targetSdk 28
-        versionCode 9
-        versionName "2.4.1-gotube"
+        versionCode 10
+        versionName "2.4.2-gotube"
 
         // Oculus Go Pacific = Snapdragon 821. Beide ARM-ABIs, falls das System 32-bit-Userland nutzt.
         ndk {

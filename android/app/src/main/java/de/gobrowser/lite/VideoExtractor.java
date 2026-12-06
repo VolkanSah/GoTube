@@ -119,6 +119,7 @@ public final class VideoExtractor {
                     .header("Referer", pageUrl)
                     .header("X-Requested-With", "XMLHttpRequest")
                     .build();
+            ProxyServer.requirePublic(api);
             try (Response r = http.newCall(req).execute()) {
                 if (!r.isSuccessful() || r.body() == null) {
                     ProxyLog.i("eporner API HTTP " + r.code());

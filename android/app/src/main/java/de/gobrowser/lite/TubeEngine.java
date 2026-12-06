@@ -103,7 +103,9 @@ public final class TubeEngine {
                 .header("Accept", "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8")
                 .header("Accept-Language", "de-DE,de;q=0.9,en;q=0.8");
         if (referer != null) rb.header("Referer", referer);
+        ProxyServer.requirePublic(url);
         try (Response r = http.newCall(rb.build()).execute()) {
+            ProxyServer.requirePublic(r.request().url().toString());
             Page p = new Page();
             p.code = r.code();
             p.url = r.request().url().toString();

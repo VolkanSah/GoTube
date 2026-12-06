@@ -341,7 +341,7 @@ public final class TubePages {
         if (it.app != null && !it.app.isEmpty()) return it.app;
         SiteTemplate k = SiteRegistry.forVideoUrl(it.url);
         if (k != null) return "/tube/v?site=" + enc(k.id) + "&url=" + enc(it.url);
-        return PageRewriter.page(it.url);
+        return it.url;          // fremde Adresse: direkt oeffnen, nie ueber GoTube
     }
 
     public static String favorites(String folder, String msg) {
@@ -640,7 +640,7 @@ public final class TubePages {
         }
         b.append("<a href='").append(cur).append("&refresh=1'>↻ ").append(e(L("foot.refresh"))).append("</a> · ")
          .append("<a href='/tube/m3u?site=").append(enc(t.id)).append(filter).append("&page=").append(page).append("'>").append(e(L("foot.m3u"))).append("</a> · ")
-         .append("<a href='").append(e(PageRewriter.page(res.url))).append("'>").append(e(L("foot.orig"))).append("</a></p></div>");
+         .append("<a href='").append(e(res.url)).append("'>").append(e(L("foot.orig"))).append("</a></p></div>");
         return page(t.name, b.toString());
     }
 
@@ -684,7 +684,7 @@ public final class TubePages {
         b.append("<h1>").append(e(v.title)).append(v.vr ? " <span class='bd vr' style='vertical-align:middle'>VR</span>" : "").append("</h1>");
         if (v.error != null && v.sources.isEmpty()) {
             b.append(Network.banner()).append("<div class='note err'>").append(e(v.error)).append("</div><p><a class='btn' href='")
-             .append(e(PageRewriter.page(v.pageUrl))).append("'>").append(e(L("video.turbo"))).append("</a></p>");
+             .append(e(v.pageUrl)).append("'>").append(e(L("video.turbo"))).append("</a></p>");
         } else {
             TubeEngine.Source cur = v.sources.get(curIdx);
             boolean mp4Exists = hasMp4(v.sources);
@@ -736,7 +736,7 @@ public final class TubePages {
             }
 
             b.append("<p class='hint'>").append(e(L("video.tip"))).append(" &nbsp; <a href='").append(e(src)).append("'>").append(e(L("video.direct")))
-             .append("</a> · <a href='").append(e(PageRewriter.page(v.pageUrl))).append("'>").append(e(L("foot.orig"))).append("</a></p>");
+             .append("</a> · <a href='").append(e(v.pageUrl)).append("'>").append(e(L("foot.orig"))).append("</a></p>");
 
             b.append("<script>function sw(a){var src=a.getAttribute('data-src');"
                     + "var pb=document.getElementById('pb');if(pb)pb.href=src;"
