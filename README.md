@@ -118,3 +118,6 @@ GoTube has no account, no analytics and no server of its own. It talks to the po
 ## License
 
 GPL3. See the `LICENSE` file.
+
+### Tools
+- GoTool (WIN) - set up adb & idle fast see [REPO](https://github.com/VolkanSah/GoTool)
