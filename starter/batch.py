@@ -74,13 +74,25 @@ def source_strategy(video_final, video_body):
     if any(m in markers for m in A.GENERIC_OK_MARKERS):
         return None, "ok, generischer Extraktor reicht (" + ", ".join(m for m in markers if m in A.GENERIC_OK_MARKERS) + " gefunden)"
     if hits:
+        # Negativer Lookahead schliesst Vorschau-/Trailer-Clips aus der URL selbst aus (wie der
+        # eingebaute Extraktor es tut). "max" begrenzt zusaetzlich auf wenige Treffer, falls die
+        # Seite doch mehrere .mp4-Strings enthaelt (z.B. "aehnliche Videos" im gleichen Script-Block) -
+        # regexSources() in TubeEngine.java hat sonst KEINEN eigenen preview/thumb-Filter wie der
+        # generische Fallback, deshalb hier zur Sicherheit mit eingebaut. Trotzdem immer von Hand
+        # pruefen, ob wirklich das richtige Video abgespielt wird!
         kinds = {k for k, _, _ in hits}
         srcs = []
         if "mp4" in kinds:
-            srcs.append({"type": "regex", "pattern": "\"(https?:[^\"]+?\\.mp4[^\"]*)\"", "label": "MP4"})
+            srcs.append({"type": "regex",
+                         "pattern": "\"(https?:(?:(?!preview|thumb|teaser)[^\"])+?\\.mp4[^\"]*)\"",
+                         "label": "MP4", "max": 6})
         if "m3u8" in kinds:
-            srcs.append({"type": "regex", "pattern": "\"(https?:[^\"]+?\\.m3u8[^\"]*)\"", "label": "HLS", "hls": True})
-        return srcs, "generische .mp4/.m3u8-Fundstellen im Quelltext -> Regex-Vorschlag eingetragen, bitte pruefen"
+            srcs.append({"type": "regex",
+                         "pattern": "\"(https?:(?:(?!preview|thumb|teaser)[^\"])+?\\.m3u8[^\"]*)\"",
+                         "label": "HLS", "hls": True, "max": 6})
+        return srcs, ("generische .mp4/.m3u8-Fundstellen im Quelltext -> Regex-Vorschlag eingetragen "
+                      "(Vorschau-Clips per Lookahead ausgeschlossen, max 6 Treffer) - BITTE IM BROWSER "
+                      "TESTEN, ob die richtige Datei abgespielt wird, bevor du das uebernimmst")
     if markers:
         return None, "MANUELL PRUEFEN - bekannte(r) Marker ohne direkten Treffer: " + ", ".join(markers)
     return None, "MANUELL PRUEFEN - keine Video-URL und kein bekannter Marker im HTML gefunden"
