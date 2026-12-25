@@ -53,6 +53,7 @@ public class TubeActivity extends Activity {
     private boolean retried;
     private boolean quitting;
     private long lastBack;
+    private boolean wasDirect;
 
     // ------------------------------------------------------------------ Lebenszyklus
     @Override
@@ -317,6 +318,9 @@ public class TubeActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 progress.setVisibility(View.VISIBLE);
+                boolean direct = url != null && url.startsWith("http") && !url.startsWith(BASE);
+                if (wasDirect && !direct) Network.invalidate();
+                wasDirect = direct;
             }
 
             @Override
@@ -366,6 +370,12 @@ public class TubeActivity extends Activity {
 
     private boolean handleNav(String url) {
         if (url == null) return true;
+        String cur = web != null ? web.getUrl() : null;
+        boolean inLogin = cur != null && cur.startsWith("http") && !cur.startsWith(BASE);
+        String portal = Network.portalUrl();
+        if (!url.startsWith(BASE) && (inLogin || url.equals(portal))) {
+            return !(url.startsWith("http://") || url.startsWith("https://"));
+        }
         if (url.startsWith(BASE)) {
             Uri u = Uri.parse(url);
             String p = u.getPath() == null ? "/" : u.getPath();
@@ -384,12 +394,7 @@ public class TubeActivity extends Activity {
             return false;
         }
         if (url.startsWith("http://") || url.startsWith("https://")) {
-            // Alles ausser GoTube selbst geht an den normalen Browser, nie ueber die App
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            } catch (Exception ignored) {
-                Toast.makeText(this, Lang.t("toast.noplayer"), Toast.LENGTH_SHORT).show();
-            }
+            if (web != null) web.loadUrl(BASE + PageRewriter.page(url));
             return true;
         }
         return !(url.startsWith("data:") || url.startsWith("about:"));
