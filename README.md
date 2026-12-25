@@ -1,6 +1,6 @@
 # GoTube
 
-Version 2.4.1
+Version 2.4.2
 
 GoTube is a local app for the Oculus Go (and Quest). It runs on the headset and serves simple, fast video pages on `127.0.0.1`. You open those pages in the Oculus Browser and watch from there. Fullscreen on a video starts the built in Oculus player, so you get 2D, 3D, 180 and 360 modes like on any other site.
 
