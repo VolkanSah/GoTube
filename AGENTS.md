@@ -32,6 +32,7 @@ The APK is normally built by the GitHub workflow `.github/workflows/gotube-build
 * `Color.parseColor` only with `#RRGGBB` or `#AARRGGBB`. `build.sh` checks this.
 * Never change the package name `de.gobrowser.lite` or `android/keystore/debug.keystore`. Updates with `adb install -r` depend on both.
 * The 18+ question (`/tube/ok`, cookie `gotube18=1`) stays. Machine routes `/tube/play` and `/tube/m3u` and `/tube/quit` are exempt.
+* GoTube is not a proxy and must never touch traffic that is not its own. No CONNECT tunnel, no forwarding of `http://other-host/` requests, no fetching of private addresses (`192.168.x.x`, `10.x`, `172.16-31.x`, loopback, link local), no Wi-Fi or captive portal checks. `ProxyServer.requirePublic(url)` guards every outgoing request. Links to pages without a template open directly in the normal browser, never through the app. Do not reintroduce a generic page fetching route.
 * No autostart (`BOOT_COMPLETED`), no `WRITE_SETTINGS`, no system or Wi-Fi proxy, no wake locks.
 * Never start another app on your own. Handing over to the Oculus Browser or an external player happens only after a user click, or when the user turned on the opt in setting "open VR browser automatically".
 * Every user visible string goes into `Lang.java` with a German and an English text. Use `Lang.t("key")` or `Lang.f("key", args)`. A missing key shows the key itself, so a forgotten translation is easy to spot.
@@ -47,7 +48,7 @@ All Java files are in `android/app/src/main/java/de/gobrowser/lite/`.
 | `PlayerActivity` | Built in 2D player (VideoView) |
 | `KeepAliveService` | Foreground service only while streaming to another app, stops with `/tube/quit` |
 | `ProxyBoot` | Loads templates, sets up preferences, cache folder and bookmark folders, starts the server |
-| `ProxyServer`, `Passthrough`, `Network` | HTTP server, routes `/tube*`, range streaming, HLS rewrite, hotspot detection |
+| `ProxyServer`, `Network` | HTTP server for `/tube*`, video streaming (`/r`, `/h/`), `/log`, `/ping`. Rejects proxy style requests. `Network` only turns exceptions into readable text |
 | `SiteTemplate`, `SiteRegistry` | Template parser and list of loaded portals. `listUrl(...)` builds every list URL |
 | `TubeEngine`, `VideoExtractor` | Parses lists and video pages, finds sources, VR detection, 12 hour list cache on disk, quality and format filter |
 | `TubePages` | All HTML pages, CSS and the small JS for navigation |

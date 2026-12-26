@@ -1,6 +1,6 @@
 # GoTube
 
-Version 2.4.1
+Version 2.4.2
 
 GoTube is a local app for the Oculus Go (and Quest). It runs on the headset and serves simple, fast video pages on `127.0.0.1`. You open those pages in the Oculus Browser and watch from there. Fullscreen on a video starts the built in Oculus player, so you get 2D, 3D, 180 and 360 modes like on any other site.
 
@@ -32,6 +32,8 @@ You can build the APK yourself without installing anything: put this repo on Git
 4. To stop everything, use the power icon in the top bar. This closes the server and the app. Nothing keeps running in the background and nothing starts by itself after a reboot.
 
 The server only listens on `127.0.0.1`. Other devices on your network cannot reach it.
+
+GoTube is not a proxy. It never touches traffic that is not its own, so addresses like `http://192.168.x.x` in your browser work as usual. Do not enter `127.0.0.1:8080` as a Wi-Fi or system proxy. If an older version or tool did that, remove it in the Wi-Fi settings of the headset.
 
 In Settings you can turn on "open the VR browser automatically" so you do not have to type the address. It is off by default.
 
@@ -74,7 +76,7 @@ and press "Import file from the headset".
 * pornhat
 * add your own sites, see below
 
-xhamster and pornhat only offer HLS streams. On the Go those videos will not play inside the browser.
+xhamster and pornhat only offer HLS streams. On the Go those videos will not play inside the browser just on quest.
 
 ## Add your own sites
 
@@ -118,6 +120,3 @@ GoTube has no account, no analytics and no server of its own. It talks to the po
 ## License
 
 GPL3. See the `LICENSE` file.
-
-### Tools
-- GoTool (WIN) - set up adb & idle fast see [REPO](https://github.com/VolkanSah/GoTool)
