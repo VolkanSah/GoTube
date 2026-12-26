@@ -76,7 +76,7 @@ and press "Import file from the headset".
 * pornhat
 * add your own sites, see below
 
-xhamster and pornhat only offer HLS streams. On the Go those videos will not play inside the browser.
+xhamster and pornhat only offer HLS streams. On the Go those videos will not play inside the browser just on quest.
 
 ## Add your own sites
 
